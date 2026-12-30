@@ -81,7 +81,7 @@ class ResendVerificationEmailView(APIView):
 
 
 class LogoutView(APIView):
-    """POST /api/auth/logout/ {refresh} — blacklists the refresh token."""
+    """POST /api/auth/logout/ {refresh}, blacklists the refresh token."""
 
     def post(self, request):
         try:
@@ -170,7 +170,7 @@ class MeView(APIView):
 
 
 class PublicProfileView(generics.RetrieveAPIView):
-    """GET /api/auth/users/<username>/ — public profile view."""
+    """GET /api/auth/users/<username>/: public profile view."""
 
     queryset = User.objects.all()
     serializer_class = PublicUserSerializer
@@ -179,7 +179,7 @@ class PublicProfileView(generics.RetrieveAPIView):
 
 
 class FollowToggleView(APIView):
-    """POST /api/auth/users/<username>/follow/ — follow or unfollow."""
+    """POST /api/auth/users/<username>/follow/: follow or unfollow."""
 
     def post(self, request, username):
         target = get_object_or_404(User, username=username)
